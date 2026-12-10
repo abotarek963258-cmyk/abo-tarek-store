@@ -1,0 +1,1000 @@
+/* =========================================================
+   ABO TAREK STORE
+   GOOGLE APPS SCRIPT BACKEND
+   FINAL STABLE MASTER — IMAGE UPLOAD FIX
+   ========================================================= */
+
+const SHEET_ID = "1CBb4E87sSLBOyO1JKlb6qt9O3NiTckorKbetISfmNXs";
+
+const SHEET_NAME = "Products";
+const SECTIONS_SHEET_NAME = "Sections";
+const SETTINGS_SHEET_NAME = "Settings";
+
+const GITHUB_OWNER = "abotarek963258-cmyk";
+const GITHUB_REPO = "abo-tarek-store";
+const GITHUB_BRANCH = "main";
+const GITHUB_FOLDER = "products";
+
+const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
+const RATE_LIMIT_PER_MINUTE = 200;
+
+
+/* =========================================================
+   HEADERS
+   ========================================================= */
+
+const PRODUCT_HEADERS = [
+  "id",
+  "name",
+  "category",
+  "image",
+  "images",
+  "description",
+  "active",
+  "showHome",
+  "isOffer",
+  "sortOrder",
+  "price",
+  "oldPrice",
+  "offerPrice"
+];
+
+const SECTION_HEADERS = [
+  "id",
+  "name",
+  "sortOrder",
+  "active"
+];
+
+const SETTINGS_HEADERS = [
+  "key",
+  "value"
+];
+
+
+/* =========================================================
+   DEFAULT SETTINGS
+   ========================================================= */
+
+const DEFAULT_SETTINGS = {
+  siteName: "أبو طارق للأدوات المنزلية",
+
+  siteTagline:
+    "كل اللي بيتك محتاجه في مكان واحد",
+
+  heroTitle:
+    "كل اللي بيتك محتاجه في مكان واحد",
+
+  heroSubtitle:
+    "من أدوات المطبخ والسفرة، للأكواب والكاسات، والشاي والقهوة وكل احتياجات البيت.",
+
+  heroImage:
+    "assets/storefront.jpg",
+
+  logoImage:
+    "assets/logo.png",
+
+  whatsappNumber:
+    "201551604163",
+
+  phone1:
+    "01223599165",
+
+  phone2:
+    "01222474380",
+
+  phone3:
+    "01201344419",
+
+  phone4:
+    "035133602",
+
+  address1:
+    "كوبري الناموس",
+
+  address2:
+    "العوايد",
+
+  facebookUrl:
+    "https://www.facebook.com/profile.php?id=61587289863971",
+
+  instagramUrl:
+    "https://www.instagram.com/abotarekstore/",
+
+  tiktokUrl:
+    "https://www.tiktok.com/@abo.tarek.store2",
+
+  primaryColor:
+    "#D4AF37",
+
+  topStripText:
+    "✦ أبو طارق للأدوات المنزلية — توصيل لكل الإسكندرية"
+};
+
+
+/* =========================================================
+   GET
+   ========================================================= */
+
+function doGet(e) {
+  try {
+    return jsonOutput_({
+      ok: true,
+      products: getProductsPublic_(),
+      sections: getSectionsPublic_(),
+      settings: getPublicSettings_()
+    });
+
+  } catch (err) {
+
+    return jsonOutput_({
+      ok: false,
+      error: safeError_(err)
+    });
+  }
+}
+
+
+/* =========================================================
+   POST
+   ========================================================= */
+
+function doPost(e) {
+
+  try {
+
+    checkRateLimit_();
+
+    const body =
+      parseRequest_(e);
+
+    const action =
+      cleanText_(
+        body.action ||
+        body.act ||
+        body.type ||
+        ""
+      );
+
+    if (!action) {
+      throw new Error(
+        "missing_action"
+      );
+    }
+
+
+    /* -------------------------------------------------------
+       LOGIN
+       ------------------------------------------------------- */
+
+    if (action === "login") {
+      return jsonOutput_(
+        loginAdmin_(body)
+      );
+    }
+
+
+    /* -------------------------------------------------------
+       PUBLIC
+       ------------------------------------------------------- */
+
+    if (action === "list") {
+
+      return jsonOutput_({
+        ok: true,
+        products:
+          getProductsPublic_()
+      });
+    }
+
+
+    if (action === "listSections") {
+
+      return jsonOutput_({
+        ok: true,
+        sections:
+          getSectionsPublic_()
+      });
+    }
+
+
+    /* -------------------------------------------------------
+       ADMIN
+       ------------------------------------------------------- */
+
+    requireAdmin_(body);
+
+    const lock =
+      LockService.getScriptLock();
+
+    lock.waitLock(30000);
+
+    try {
+
+      switch (action) {
+
+
+        /* ---------------------------------------------------
+           ADMIN BOOTSTRAP
+           --------------------------------------------------- */
+
+        case "adminBootstrap":
+
+          return jsonOutput_({
+            ok: true,
+            products:
+              getProductsAdmin_(),
+
+            sections:
+              getSections_(),
+
+            settings:
+              getSettings_()
+          });
+
+
+        /* ---------------------------------------------------
+           ADMIN LIST
+           --------------------------------------------------- */
+
+        case "adminList":
+
+          return jsonOutput_({
+            ok: true,
+
+            products:
+              getProductsAdmin_(),
+
+            sections:
+              getSections_()
+          });
+
+
+        /* ---------------------------------------------------
+           PRODUCTS
+           --------------------------------------------------- */
+
+        case "add":
+
+          return jsonOutput_(
+            addProduct_(body)
+          );
+
+
+        case "edit":
+
+          return jsonOutput_(
+            editProduct_(body)
+          );
+
+
+        case "toggle":
+
+          return jsonOutput_(
+            toggleProduct_(body)
+          );
+
+
+        case "toggleHome":
+
+          return jsonOutput_(
+            toggleHome_(body)
+          );
+
+
+        case "toggleOffer":
+
+          return jsonOutput_(
+            toggleOffer_(body)
+          );
+
+
+        case "delete":
+
+          return jsonOutput_(
+            deleteProduct_(body)
+          );
+
+
+        case "reorderProducts":
+
+          return jsonOutput_(
+            reorderProducts_(body)
+          );
+
+
+        /* ---------------------------------------------------
+           SECTIONS
+           --------------------------------------------------- */
+
+        case "addSection":
+
+          return jsonOutput_(
+            addSection_(body)
+          );
+
+
+        case "editSection":
+
+          return jsonOutput_(
+            editSection_(body)
+          );
+
+
+        case "deleteSection":
+
+          return jsonOutput_(
+            deleteSection_(body)
+          );
+
+
+        case "toggleSection":
+
+          return jsonOutput_(
+            toggleSection_(body)
+          );
+
+
+        case "reorderSections":
+
+          return jsonOutput_(
+            reorderSections_(body)
+          );
+
+
+        /* ---------------------------------------------------
+           SETTINGS
+           --------------------------------------------------- */
+
+        case "getSettings":
+
+          return jsonOutput_({
+            ok: true,
+            settings:
+              getSettings_()
+          });
+
+
+        case "updateSettings":
+
+          return jsonOutput_(
+            updateSettings_(body)
+          );
+
+
+        case "changeAdminKey":
+
+          return jsonOutput_(
+            changeAdminKey_(body)
+          );
+
+
+        /* ---------------------------------------------------
+           IMAGES
+           --------------------------------------------------- */
+
+        case "uploadImage":
+
+          return jsonOutput_(
+            uploadProductImage_(body)
+          );
+
+
+        case "uploadHeroImage":
+
+          return jsonOutput_(
+            uploadHeroImage_(body)
+          );
+
+
+        case "uploadLogoImage":
+
+          return jsonOutput_(
+            uploadLogoImage_(body)
+          );
+
+
+        case "testGitHubToken":
+
+          return jsonOutput_(
+            testGitHubToken_(body)
+          );
+
+
+        default:
+
+          throw new Error(
+            "unknown_action:" +
+            action
+          );
+      }
+
+
+    } finally {
+
+      lock.releaseLock();
+    }
+
+
+  } catch (err) {
+
+    return jsonOutput_({
+      ok: false,
+      error:
+        safeError_(err)
+    });
+  }
+}
+
+
+/* =========================================================
+   RESPONSE HELPERS
+   ========================================================= */
+
+function jsonOutput_(data) {
+
+  return ContentService
+    .createTextOutput(
+      JSON.stringify(data)
+    )
+    .setMimeType(
+      ContentService.MimeType.JSON
+    );
+}
+
+
+function safeError_(err) {
+
+  if (!err) {
+    return "unknown_error";
+  }
+
+  const message =
+    err.message ||
+    String(err);
+
+  return String(message)
+    .substring(0, 4000);
+}
+
+
+function parseRequest_(e) {
+
+  if (
+    !e ||
+    !e.postData ||
+    !e.postData.contents
+  ) {
+
+    throw new Error(
+      "empty_request"
+    );
+  }
+
+  try {
+
+    return JSON.parse(
+      e.postData.contents
+    );
+
+  } catch (err) {
+
+    throw new Error(
+      "invalid_json"
+    );
+  }
+}
+
+
+/* =========================================================
+   AUTH
+   ========================================================= */
+
+function getAdminKey_() {
+
+  const props =
+    PropertiesService
+      .getScriptProperties();
+
+  const key =
+    props.getProperty(
+      "ADMIN_KEY"
+    );
+
+  if (!key) {
+
+    throw new Error(
+      "admin_key_not_configured"
+    );
+  }
+
+  return key;
+}
+
+
+function requireAdmin_(body) {
+
+  const supplied =
+    body.adminKey ||
+    body.key ||
+    body.password ||
+    "";
+
+  const expected =
+    getAdminKey_();
+
+  if (
+    !supplied ||
+    supplied !== expected
+  ) {
+
+    throw new Error(
+      "admin_key_incorrect"
+    );
+  }
+
+  return true;
+}
+
+
+function loginAdmin_(body) {
+
+  const supplied =
+    body.adminKey ||
+    body.key ||
+    body.password ||
+    "";
+
+  const expected =
+    getAdminKey_();
+
+  if (
+    !supplied ||
+    supplied !== expected
+  ) {
+
+    return {
+      ok: false,
+      error:
+        "admin_key_incorrect"
+    };
+  }
+
+  return {
+    ok: true,
+    message:
+      "login_success"
+  };
+}
+
+
+/* =========================================================
+   RATE LIMIT
+   ========================================================= */
+
+function checkRateLimit_() {
+
+  const cache =
+    CacheService
+      .getScriptCache();
+
+  const minute =
+    Math.floor(
+      Date.now() / 60000
+    );
+
+  const key =
+    "api_rate_" +
+    minute;
+
+  let count =
+    Number(
+      cache.get(key) || 0
+    );
+
+  count++;
+
+  if (
+    count >
+    RATE_LIMIT_PER_MINUTE
+  ) {
+
+    throw new Error(
+      "rate_limit_exceeded"
+    );
+  }
+
+  cache.put(
+    key,
+    String(count),
+    70
+  );
+}
+
+
+/* =========================================================
+   SPREADSHEET
+   ========================================================= */
+
+function getSpreadsheet_() {
+
+  return SpreadsheetApp
+    .openById(
+      SHEET_ID
+    );
+}
+
+
+function getProductsSheet_() {
+
+  const ss =
+    getSpreadsheet_();
+
+  let sheet =
+    ss.getSheetByName(
+      SHEET_NAME
+    );
+
+  if (!sheet) {
+
+    sheet =
+      ss.insertSheet(
+        SHEET_NAME
+      );
+  }
+
+  ensureHeaders_(
+    sheet,
+    PRODUCT_HEADERS
+  );
+
+  return sheet;
+}
+
+
+function getSectionsSheet_() {
+
+  const ss =
+    getSpreadsheet_();
+
+  let sheet =
+    ss.getSheetByName(
+      SECTIONS_SHEET_NAME
+    );
+
+  if (!sheet) {
+
+    sheet =
+      ss.insertSheet(
+        SECTIONS_SHEET_NAME
+      );
+  }
+
+  ensureHeaders_(
+    sheet,
+    SECTION_HEADERS
+  );
+
+  return sheet;
+}
+
+
+function getSettingsSheet_() {
+
+  const ss =
+    getSpreadsheet_();
+
+  let sheet =
+    ss.getSheetByName(
+      SETTINGS_SHEET_NAME
+    );
+
+  if (!sheet) {
+
+    sheet =
+      ss.insertSheet(
+        SETTINGS_SHEET_NAME
+      );
+
+    ensureHeaders_(
+      sheet,
+      SETTINGS_HEADERS
+    );
+
+    seedDefaultSettings_(
+      sheet
+    );
+
+  } else {
+
+    ensureHeaders_(
+      sheet,
+      SETTINGS_HEADERS
+    );
+  }
+
+  return sheet;
+}
+
+
+function ensureHeaders_(
+  sheet,
+  headers
+) {
+
+  const current =
+    sheet.getLastColumn() > 0
+
+      ? sheet
+          .getRange(
+            1,
+            1,
+            1,
+            Math.max(
+              sheet.getLastColumn(),
+              headers.length
+            )
+          )
+          .getValues()[0]
+
+      : [];
+
+  let changed =
+    false;
+
+  headers.forEach(
+    function(header, index) {
+
+      if (
+        current[index] !==
+        header
+      ) {
+
+        current[index] =
+          header;
+
+        changed =
+          true;
+      }
+    }
+  );
+
+  if (
+    changed ||
+    sheet.getLastRow() === 0
+  ) {
+
+    sheet
+      .getRange(
+        1,
+        1,
+        1,
+        headers.length
+      )
+      .setValues([
+        headers
+      ]);
+  }
+}
+
+
+function getHeaderMap_(sheet) {
+
+  const lastColumn =
+    Math.max(
+      sheet.getLastColumn(),
+      1
+    );
+
+  const headers =
+    sheet
+      .getRange(
+        1,
+        1,
+        1,
+        lastColumn
+      )
+      .getValues()[0];
+
+  const map = {};
+
+  headers.forEach(
+    function(name, index) {
+
+      if (name !== "") {
+
+        map[
+          String(name)
+        ] =
+          index + 1;
+      }
+    }
+  );
+
+  return map;
+}
+
+
+function getRows_(sheet) {
+
+  const lastRow =
+    sheet.getLastRow();
+
+  if (lastRow < 2) {
+    return [];
+  }
+
+  const lastColumn =
+    Math.max(
+      sheet.getLastColumn(),
+      1
+    );
+
+  return sheet
+    .getRange(
+      2,
+      1,
+      lastRow - 1,
+      lastColumn
+    )
+    .getValues();
+}
+
+
+function setCell_(
+  sheet,
+  row,
+  column,
+  value
+) {
+
+  sheet
+    .getRange(
+      row,
+      column
+    )
+    .setValue(
+      value
+    );
+}
+
+
+/* =========================================================
+   BASIC HELPERS
+   ========================================================= */
+
+function cleanText_(value) {
+
+  if (
+    value === null ||
+    value === undefined
+  ) {
+
+    return "";
+  }
+
+  return String(value)
+    .trim();
+}
+
+
+function toBool_(
+  value,
+  fallback
+) {
+
+  if (
+    value === null ||
+    value === undefined ||
+    value === ""
+  ) {
+
+    return fallback === undefined
+      ? false
+      : fallback;
+  }
+
+  if (
+    typeof value ===
+    "boolean"
+  ) {
+
+    return value;
+  }
+
+  const text =
+    String(value)
+      .trim()
+      .toLowerCase();
+
+  return [
+    "true",
+    "1",
+    "yes",
+    "on",
+    "نعم",
+    "فعال"
+  ].indexOf(text) !== -1;
+}
+
+
+function toNumber_(value) {
+
+  if (
+    value === null ||
+    value === undefined ||
+    value === ""
+  ) {
+
+    return null;
+  }
+
+  const n =
+    Number(
+      String(value)
+        .replace(/,/g, "")
+        .trim()
+    );
+
+  return isFinite(n)
+    ? n
+    : null;
+}
+
+
+function makeId_() {
+
+  return (
+    "p_" +
+    Date.now()
+      .toString(36) +
+    "_" +
+    Math.random()
+      .toString(36)
+      .substring(2, 8)
+  );
+}
+
+
+function sortByOrder_(items) {
+
+  return items.sort(
+    function(a, b) {
+
+      const ao =
+        Number(
+          a.sortOrder || 0
+        );
+
+      const bo =
+        Number(
+          b.sortOrder || 0
+        );
+
+      if (
+        ao !== bo
+      ) {
+
+        return ao - bo;
+      }
+
+      return String(
+        a.name || ""
+      ).localeCompare(
+        String(
+          b.name || ""
+        ),
+        "ar"
+      );
+    }
+  );
+}
+
+
+function parseImages_(value) {
+
+  if (!value) {
+    return [];
+  }
+
+  if (

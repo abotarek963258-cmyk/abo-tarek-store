@@ -1,0 +1,21 @@
+ABO TAREK — PREMIUM REFRESH (PASS 1)
+
+Files changed:
+- index.html: loads premium-refresh.css after the existing stylesheets.
+- index.html: moves the shared wishlist controller back inside <body> and normalizes the document closing tags.
+- premium-refresh.css: visual-only styling layer for the homepage. It does not replace app.js, features.js, config.js, the Apps Script backend, or existing cart/wishlist logic.
+
+Design direction:
+- Preserve dark navy, cream, and gold.
+- Keep the existing dark navy brand header and hero.
+- Use a warm cream browsing canvas, ivory category/product cards, restrained gold accents, and a dark footer.
+- Responsive refinements for tablet/mobile and reduced-motion preferences.
+
+The original uploaded ZIP remains the untouched backup. This pass has not been published to GitHub Pages.
+
+PASS 2 — CATALOG MATCHING
+- sections.html: loads premium-catalog.css after its existing inline catalog styles.
+- premium-catalog.css: changes the catalog browsing canvas to warm cream, gives product cards an ivory marketplace treatment, refines search/filter controls, and keeps the navy/gold brand header and dark mobile drawer.
+- No catalog rendering, Apps Script, cart, wishlist, search, filtering, or product-detail JavaScript was intentionally changed.
+- Static checks: no duplicate IDs detected in index.html or sections.html; local stylesheet references resolve; executable inline JavaScript syntax checks pass with Node.js.
+- Browser visual testing and live deployment have not been performed.

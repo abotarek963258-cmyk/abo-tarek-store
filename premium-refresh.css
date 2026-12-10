@@ -1,0 +1,327 @@
+/* =========================================================
+   ABO TAREK — PREMIUM STOREFRONT REFRESH
+   Visual-only layer for the existing homepage markup.
+   Keeps the existing app.js / features.js behavior intact.
+   ========================================================= */
+:root {
+  --at-navy: #10243d;
+  --at-navy-deep: #071321;
+  --at-cream: #fbfaf7;
+  --at-cream-soft: #f3efe7;
+  --at-gold: #c6a15a;
+  --at-gold-light: #e7d2a0;
+  --at-ink: #1a2b3d;
+  --at-muted: #687582;
+}
+
+html { background: var(--at-cream) !important; }
+body.dark-luxury-home {
+  color: var(--at-ink) !important;
+  background: var(--at-cream) !important;
+}
+body.dark-luxury-home .container { width: min(1240px, calc(100% - 48px)); }
+
+/* Brand bar and navigation */
+body.dark-luxury-home .top-strip {
+  background: #081522 !important;
+  color: #d7c9a7 !important;
+  border-bottom-color: rgba(198,161,90,.2) !important;
+}
+body.dark-luxury-home .site-header {
+  background: rgba(7,19,33,.98) !important;
+  border-bottom: 1px solid rgba(198,161,90,.28) !important;
+  box-shadow: 0 12px 34px rgba(7,19,33,.18) !important;
+}
+body.dark-luxury-home .brand img { filter: drop-shadow(0 5px 14px rgba(198,161,90,.16)); }
+body.dark-luxury-home .header-search {
+  max-width: 460px;
+  height: 46px;
+  border-color: rgba(231,210,160,.28) !important;
+  border-radius: 14px !important;
+  background: rgba(255,255,255,.065) !important;
+}
+body.dark-luxury-home .header-btn,
+body.dark-luxury-home .menu-btn {
+  min-height: 44px;
+  border-radius: 13px !important;
+  border-color: rgba(231,210,160,.22) !important;
+  background: rgba(255,255,255,.045) !important;
+}
+body.dark-luxury-home .main-nav {
+  background: #10243d !important;
+  border-bottom: 1px solid rgba(198,161,90,.3) !important;
+  box-shadow: 0 8px 22px rgba(7,19,33,.12) !important;
+}
+body.dark-luxury-home .main-nav .nav-inner { min-height: 62px; gap: 9px !important; }
+body.dark-luxury-home .main-nav .nav-inner > a {
+  min-height: 40px;
+  padding: 9px 15px !important;
+  border-radius: 999px !important;
+  border-color: rgba(231,210,160,.17) !important;
+  background: rgba(255,255,255,.035) !important;
+  color: #f2eee5 !important;
+  font-size: 12px !important;
+  letter-spacing: .05px;
+}
+body.dark-luxury-home .main-nav .nav-inner > a.active,
+body.dark-luxury-home .main-nav .nav-inner > a[aria-current="page"] {
+  color: #14263b !important;
+  background: linear-gradient(135deg,#f0dfb7,#c6a15a) !important;
+  border-color: #e7d2a0 !important;
+}
+
+/* Hero: keep the deep navy signature, improve proportions and contrast */
+body.dark-luxury-home .hero {
+  padding: clamp(54px,6.4vw,92px) 0 clamp(52px,5.6vw,78px) !important;
+  background:
+    radial-gradient(circle at 78% 15%,rgba(198,161,90,.18),transparent 27%),
+    radial-gradient(circle at 8% 95%,rgba(48,91,124,.25),transparent 32%),
+    linear-gradient(128deg,#071321 0%,#10243d 58%,#17344d 100%) !important;
+}
+body.dark-luxury-home .hero-inner {
+  grid-template-columns: minmax(0,1fr) minmax(340px,.94fr);
+  gap: clamp(34px,5.2vw,76px);
+}
+body.dark-luxury-home .hero-badge {
+  padding: 8px 15px;
+  border-color: rgba(231,210,160,.35) !important;
+  color: #ead8ae !important;
+  background: rgba(198,161,90,.10) !important;
+}
+body.dark-luxury-home .hero-title {
+  font-size: clamp(36px,4.4vw,62px) !important;
+  line-height: 1.23 !important;
+  letter-spacing: -.8px;
+}
+body.dark-luxury-home .hero-title span:last-child { color: #e3c783 !important; }
+body.dark-luxury-home .hero-description { color: #d1d8dc !important; max-width: 590px; }
+body.dark-luxury-home .hero-image {
+  padding: 11px !important;
+  border-radius: 28px !important;
+  border-color: rgba(231,210,160,.4) !important;
+  background: linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.035)) !important;
+  box-shadow: 0 32px 78px rgba(0,0,0,.34) !important;
+}
+body.dark-luxury-home .hero-image img {
+  height: clamp(285px,36vw,465px) !important;
+  border-radius: 19px !important;
+}
+body.dark-luxury-home .btn-primary {
+  background: linear-gradient(135deg,#f2e2bd,#c6a15a 78%,#ae8746) !important;
+  box-shadow: 0 12px 28px rgba(198,161,90,.22) !important;
+}
+
+/* Service strip */
+body.dark-luxury-home .features-bar {
+  padding: 22px 0 !important;
+  background: #10243d !important;
+  border-block: 1px solid rgba(198,161,90,.22) !important;
+}
+body.dark-luxury-home .feature-item {
+  min-height: 76px;
+  padding: 14px 16px !important;
+  border-color: rgba(231,210,160,.2) !important;
+  border-radius: 16px !important;
+  background: linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.025)) !important;
+}
+body.dark-luxury-home .feature-icon {
+  background: rgba(198,161,90,.15) !important;
+  color: #e7d2a0 !important;
+}
+
+/* Warm, quiet canvas for browsing */
+body.dark-luxury-home main {
+  background: linear-gradient(180deg,#fbfaf7 0%,#f5f1e9 100%) !important;
+}
+body.dark-luxury-home .section {
+  padding: clamp(48px,6vw,78px) 0 !important;
+  background: transparent !important;
+}
+body.dark-luxury-home .categories-section,
+body.dark-luxury-home .products-section,
+body.dark-luxury-home .recently-viewed-section,
+body.dark-luxury-home .about-section,
+body.dark-luxury-home .branches-section,
+body.dark-luxury-home .why-us-section {
+  background: transparent !important;
+}
+body.dark-luxury-home .section-header { margin-bottom: 28px !important; }
+body.dark-luxury-home .section-kicker { color: #9a7436 !important; letter-spacing: .15px; }
+body.dark-luxury-home h2.section-title,
+body.dark-luxury-home .about-copy h2,
+body.dark-luxury-home .branches-section h2 {
+  color: #10243d !important;
+  font-size: clamp(24px,2.8vw,34px) !important;
+  letter-spacing: -.35px;
+}
+body.dark-luxury-home .section-description,
+body.dark-luxury-home .section-title p,
+body.dark-luxury-home .about-section p,
+body.dark-luxury-home .branches-section p,
+body.dark-luxury-home .why-us-section p {
+  color: #687582 !important;
+}
+body.dark-luxury-home a.see-all {
+  color: #765a2b !important;
+  border-color: rgba(154,116,54,.27) !important;
+  background: rgba(198,161,90,.10) !important;
+}
+body.dark-luxury-home a.see-all:hover {
+  color: #10243d !important;
+  background: rgba(198,161,90,.19) !important;
+  border-color: rgba(154,116,54,.48) !important;
+}
+
+/* Category tiles: ivory surfaces with restrained gold detail */
+body.dark-luxury-home #categoryGrid .category-card {
+  min-height: 104px;
+  padding: 17px !important;
+  border: 1px solid #e8dfcf !important;
+  border-radius: 18px !important;
+  background: linear-gradient(145deg,#fffefa,#f5f0e6) !important;
+  color: #10243d !important;
+  box-shadow: 0 8px 24px rgba(16,36,61,.055) !important;
+}
+body.dark-luxury-home #categoryGrid .category-card:hover {
+  transform: translateY(-4px);
+  border-color: #c6a15a !important;
+  box-shadow: 0 16px 32px rgba(16,36,61,.10) !important;
+}
+body.dark-luxury-home #categoryGrid .category-card-icon {
+  border-color: #eadfc9 !important;
+  background: #f3ead8 !important;
+  color: #8d6b32 !important;
+}
+body.dark-luxury-home #categoryGrid .category-card-content strong { color: #10243d !important; }
+body.dark-luxury-home #categoryGrid .category-card-content small { color: #7b858c !important; }
+body.dark-luxury-home #categoryGrid .category-card-arrow { color: #a9823e !important; }
+
+/* Product cards: clean image stage, clear typography and aligned actions */
+body.dark-luxury-home .products-grid,
+body.dark-luxury-home #productsGrid,
+body.dark-luxury-home #offersGrid,
+body.dark-luxury-home #recentlyViewedGrid { gap: 20px !important; }
+body.dark-luxury-home .products-grid > .product-card,
+body.dark-luxury-home #productsGrid > .product-card,
+body.dark-luxury-home #offersGrid > .product-card,
+body.dark-luxury-home #recentlyViewedGrid > .product-card {
+  border: 1px solid #e8dfcf !important;
+  border-radius: 19px !important;
+  background: #fffefa !important;
+  color: #1a2b3d !important;
+  box-shadow: 0 9px 26px rgba(16,36,61,.065) !important;
+  transition: transform .24s ease,border-color .24s ease,box-shadow .24s ease;
+}
+body.dark-luxury-home .products-grid > .product-card:hover,
+body.dark-luxury-home #productsGrid > .product-card:hover,
+body.dark-luxury-home #offersGrid > .product-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(198,161,90,.72) !important;
+  box-shadow: 0 18px 36px rgba(16,36,61,.12) !important;
+}
+body.dark-luxury-home .product-card-media {
+  aspect-ratio: 1 / .9 !important;
+  background: radial-gradient(circle at 50% 35%,#fff 0%,#f8f5ef 68%,#eee7da 100%) !important;
+  border-bottom: 1px solid #eee6d8;
+}
+body.dark-luxury-home .product-card-image-link { padding: 14px !important; }
+body.dark-luxury-home .product-card-image-link img { transition: transform .35s ease !important; }
+body.dark-luxury-home .product-card-body {
+  gap: 9px !important;
+  padding: 15px !important;
+  color: #1a2b3d !important;
+}
+body.dark-luxury-home .product-card-category {
+  border-color: #eadfc9 !important;
+  background: #f7f1e5 !important;
+  color: #88682f !important;
+}
+body.dark-luxury-home .product-card-title,
+body.dark-luxury-home .product-card-title a { color: #172b40 !important; }
+body.dark-luxury-home .product-card-description { color: #78828a !important; }
+body.dark-luxury-home .product-card-bottom { border-top-color: #eee8dd !important; }
+body.dark-luxury-home .product-card-pricing .product-price { color: #9a7436 !important; }
+body.dark-luxury-home .product-card-pricing .product-old-price { color: #9aa1a5 !important; }
+body.dark-luxury-home .product-card .add-to-cart-btn {
+  border-color: #d6bd86 !important;
+  background: linear-gradient(135deg,#f0dfb7,#c6a15a) !important;
+  color: #14263b !important;
+  box-shadow: 0 5px 13px rgba(198,161,90,.13);
+}
+body.dark-luxury-home .product-details-link { color: #8c6b35 !important; }
+body.dark-luxury-home .product-card .wishlist-btn {
+  border-color: rgba(16,36,61,.10) !important;
+  box-shadow: 0 4px 14px rgba(16,36,61,.10);
+}
+
+/* Supporting sections and footer */
+body.dark-luxury-home .branch-card {
+  border-color: #e6ddce !important;
+  background: linear-gradient(145deg,#fffefa,#f5f0e6) !important;
+  color: #10243d !important;
+  box-shadow: 0 8px 24px rgba(16,36,61,.055);
+}
+body.dark-luxury-home .branch-card h3 { color: #8b6a34 !important; }
+body.dark-luxury-home .branch-card p,
+body.dark-luxury-home .branch-card span { color: #687582 !important; }
+body.dark-luxury-home .contact-section {
+  background: linear-gradient(135deg,#10243d,#071321) !important;
+}
+body.dark-luxury-home footer {
+  background: #071321 !important;
+  border-top: 1px solid rgba(198,161,90,.28) !important;
+}
+
+/* Accessibility and responsive refinement */
+body.dark-luxury-home a:focus-visible,
+body.dark-luxury-home button:focus-visible,
+body.dark-luxury-home input:focus-visible {
+  outline: 3px solid rgba(198,161,90,.72) !important;
+  outline-offset: 3px;
+}
+@media (max-width: 900px) {
+  body.dark-luxury-home .hero-inner { grid-template-columns: minmax(0,1fr) minmax(260px,.85fr); gap: 28px; }
+  body.dark-luxury-home .features-grid { grid-template-columns: repeat(2,minmax(0,1fr)) !important; }
+}
+@media (max-width: 650px) {
+  body.dark-luxury-home .container { width: min(100% - 28px, 560px); }
+  body.dark-luxury-home .hero { padding: 38px 0 34px !important; }
+  body.dark-luxury-home .hero-inner { grid-template-columns: 1fr; gap: 24px; }
+  body.dark-luxury-home .hero-copy { text-align: center; }
+  body.dark-luxury-home .hero-badge { margin-inline: auto; }
+  body.dark-luxury-home .hero-title { font-size: clamp(31px,8.5vw,42px) !important; }
+  body.dark-luxury-home .hero-description { margin-inline: auto !important; font-size: 13px !important; }
+  body.dark-luxury-home .hero-actions,
+  body.dark-luxury-home .hero-trust { justify-content: center; }
+  body.dark-luxury-home .hero-image img { height: 250px !important; }
+  body.dark-luxury-home .features-bar { padding: 14px 0 !important; }
+  body.dark-luxury-home .feature-item { padding: 10px !important; min-height: 66px; }
+  body.dark-luxury-home .feature-icon { width: 34px; height: 34px; flex-basis: 34px; font-size: 16px; }
+  body.dark-luxury-home .section { padding: 42px 0 !important; }
+  body.dark-luxury-home .section-header { align-items: flex-start !important; gap: 10px !important; }
+  body.dark-luxury-home h2.section-title { font-size: 23px !important; }
+  body.dark-luxury-home .section-description { font-size: 11px !important; }
+  body.dark-luxury-home #categoryGrid.categories-grid { grid-template-columns: repeat(2,minmax(0,1fr)) !important; gap: 10px !important; }
+  body.dark-luxury-home #categoryGrid .category-card { min-height: 78px; padding: 10px !important; gap: 8px !important; }
+  body.dark-luxury-home #categoryGrid .category-card-icon { width: 36px; height: 36px; flex-basis: 36px; font-size: 18px; }
+  body.dark-luxury-home #categoryGrid .category-card-content strong { font-size: 11px !important; }
+  body.dark-luxury-home #categoryGrid .category-card-content small { font-size: 9px !important; }
+  body.dark-luxury-home .products-grid,
+  body.dark-luxury-home #productsGrid,
+  body.dark-luxury-home #offersGrid,
+  body.dark-luxury-home #recentlyViewedGrid { grid-template-columns: repeat(2,minmax(0,1fr)) !important; gap: 11px !important; }
+  body.dark-luxury-home .product-card-body { padding: 10px !important; gap: 7px !important; }
+  body.dark-luxury-home .product-card-title { min-height: 3.2em; font-size: 11px !important; line-height: 1.7 !important; }
+  body.dark-luxury-home .product-card-description { min-height: 2.8em; font-size: 9px !important; }
+  body.dark-luxury-home .product-card-pricing .product-price { font-size: 14px !important; }
+  body.dark-luxury-home .product-card .add-to-cart-btn { min-height: 35px !important; padding: 6px 7px !important; font-size: 9px !important; }
+  body.dark-luxury-home .product-card-bottom { align-items: stretch !important; flex-direction: column !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.dark-luxury-home *, body.dark-luxury-home *::before, body.dark-luxury-home *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}

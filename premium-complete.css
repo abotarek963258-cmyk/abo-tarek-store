@@ -1,0 +1,41 @@
+/* Abu Tarek — unified premium finish for product, admin and information pages.
+   Visual-only overrides. Existing HTML structure and application logic remain intact. */
+:root{--abo-navy:#0b1c2d;--abo-navy-2:#10243d;--abo-cream:#fbfaf7;--abo-ivory:#f5f1e9;--abo-gold:#d8b65a;--abo-gold-soft:#ead9a6}
+html{scroll-behavior:smooth}
+body{font-family:"Cairo",Tahoma,Arial,sans-serif}
+a,button{ -webkit-tap-highlight-color:transparent }
+/* Product details */
+.pt-top-strip{background:linear-gradient(90deg,#091727,#142d47,#091727)!important;color:#ead9a6!important;border-bottom:1px solid rgba(216,182,90,.24)!important}
+.pt-header{background:rgba(8,23,39,.97)!important;border-bottom:1px solid rgba(216,182,90,.22)!important;box-shadow:0 12px 34px rgba(4,14,25,.2)!important}
+.pt-brand-name{color:#fbfaf7!important}.pt-brand-sub{color:#d8b65a!important}
+.pt-header-btn{border:1px solid rgba(216,182,90,.3)!important;border-radius:13px!important;transition:transform .2s ease,background .2s ease!important}
+.pt-header-btn:hover{transform:translateY(-2px);background:rgba(216,182,90,.12)!important}
+.pt-page{max-width:1240px!important}
+.pt-breadcrumb{color:#667386!important}
+.pt-breadcrumb a{color:#9a7830!important;text-decoration:none!important}
+.pt-related{margin-top:48px!important;padding:28px!important;border:1px solid rgba(16,36,61,.08)!important;border-radius:24px!important;background:#fffdf9!important;box-shadow:0 16px 42px rgba(16,36,61,.06)!important}
+.pt-related-head h2{color:#10243d!important}
+.pt-footer{border-top:1px solid rgba(216,182,90,.25)!important;color:#f7f2e8!important}
+/* Admin — preserve its existing dark dashboard, refine hierarchy and controls */
+#loginScreen{background:radial-gradient(ellipse at 50% 0%,#1b3855 0%,#0b1c2d 55%,#071321 100%)!important}
+.login-card{border:1px solid rgba(212,175,55,.25)!important;border-radius:25px!important;box-shadow:0 28px 80px rgba(0,0,0,.35)!important;backdrop-filter:blur(12px)}
+#app .topbar{background:linear-gradient(110deg,#071321,#102943)!important;border-bottom:1px solid rgba(212,175,55,.24)!important}
+#app .sidebar{border-left:1px solid rgba(212,175,55,.14)!important}
+#app .nav-item{border-radius:12px!important;transition:background .18s ease,transform .18s ease!important}
+#app .nav-item:hover{transform:translateX(-2px)}
+#app .nav-item.active{box-shadow:inset -3px 0 #d4af37,0 8px 20px rgba(0,0,0,.12)!important}
+#app .page-section{animation:aboAdminIn .24s ease both}
+#app input,#app select,#app textarea,#loginScreen input{border-radius:11px!important}
+#app .btn,#loginScreen .btn{border-radius:12px!important;transition:transform .18s ease,filter .18s ease!important}
+#app .btn:hover,#loginScreen .btn:hover{transform:translateY(-1px);filter:brightness(1.06)}
+#app .product-card{border-radius:17px!important;overflow:hidden}
+@keyframes aboAdminIn{from{opacity:.65;transform:translateY(5px)}to{opacity:1;transform:none}}
+/* About/contact/legal pages */
+.about-content,.contact-grid,.branches-contact,.cta-about{scroll-margin-top:90px}
+.about-section-block,.contact-method,.branch-contact-card{border-radius:20px!important}
+.contact-method,.branch-contact-card{transition:transform .2s ease,box-shadow .2s ease!important}
+.contact-method:hover,.branch-contact-card:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(16,36,61,.1)!important}
+.site-header{box-shadow:0 8px 28px rgba(7,19,33,.12)}
+.site-footer{border-top:1px solid rgba(216,182,90,.2)}
+@media(max-width:700px){.pt-related{padding:17px!important;border-radius:18px!important}#app .topbar{gap:10px}#app .brand-text strong{font-size:13px}#app .top-actions{gap:6px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
