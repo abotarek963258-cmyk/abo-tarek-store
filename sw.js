@@ -11,7 +11,7 @@
    VERSION / CACHE NAMES
    ========================================================= */
 
-const VERSION = "v8";
+const VERSION = "v9";
 
 const STATIC_CACHE =
   `abo-tarek-static-${VERSION}`;
@@ -45,6 +45,10 @@ const CORE_FILES = [
 
   "./style.css",
   "./features.css",
+  "./premium-experience.css",
+  "./premium-refresh.css",
+  "./premium-catalog.css",
+  "./premium-complete.css",
 
   "./config.js",
   "./features.js",
