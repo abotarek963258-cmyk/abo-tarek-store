@@ -1,0 +1,26 @@
+/* Abu Tarek Admin — Signature Navy & Champagne */
+:root{--gold:#c7a45a!important;--gold2:#ead39c!important;--orange:#c7a45a!important;--cream:#fbf8f1!important;--cream2:#fffefa!important;--border:rgba(199,164,90,.24)!important;--radius:20px!important}
+body{font-family:'Cairo',Tahoma,Arial,sans-serif!important;background:radial-gradient(circle at 90% 0,rgba(199,164,90,.10),transparent 27%),linear-gradient(145deg,#071523,#0b2034 60%,#071523)!important}
+button,input,textarea,select{font-family:'Cairo',Tahoma,Arial,sans-serif!important}
+.topbar{height:78px!important;background:rgba(6,20,34,.96)!important;border-bottom:1px solid rgba(199,164,90,.3)!important;box-shadow:0 12px 35px rgba(0,0,0,.18)}
+.layout{grid-template-columns:250px minmax(0,1fr)!important}
+.sidebar{background:rgba(5,17,29,.82)!important;border-left:1px solid rgba(199,164,90,.22)!important;top:78px!important;height:calc(100vh - 78px)!important;padding:22px 14px!important}
+.nav-item{min-height:48px!important;border-radius:13px!important;margin-bottom:7px!important;font-size:13px!important}
+.nav-item:hover,.nav-item.active{background:linear-gradient(90deg,rgba(199,164,90,.18),rgba(199,164,90,.04))!important;box-shadow:inset -3px 0 0 #c7a45a!important;color:#fff!important}
+.main{padding:clamp(18px,3vw,34px)!important}
+.section-head{padding-bottom:16px;border-bottom:1px solid rgba(199,164,90,.15);margin-bottom:24px!important}
+.section-head h2{font-size:clamp(22px,2.5vw,29px)!important;font-weight:900!important}
+.stat,.product-card,.section-row,.settings-card,.form-card,.table-wrap,.card,.dashboard-card{border-radius:18px!important;border-color:rgba(199,164,90,.22)!important;box-shadow:0 12px 30px rgba(0,0,0,.13)}
+.stat{background:linear-gradient(145deg,rgba(23,49,73,.96),rgba(8,25,41,.98))!important;padding:21px!important}
+.stat strong{color:#ead39c!important;font-size:31px!important}
+.btn-gold{background:linear-gradient(135deg,#ead39c,#bd974e)!important;border-color:#c7a45a!important;color:#12243a!important;font-weight:900!important}
+.btn{border-radius:12px!important}
+.field input,.field textarea,.field select,.search-box input,.toolbar select{border-radius:12px!important;border-color:rgba(199,164,90,.22)!important;background:#081a2b!important}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:#d7ba78!important;box-shadow:0 0 0 3px rgba(199,164,90,.12)!important}
+.product-card{overflow:hidden;background:linear-gradient(145deg,rgba(20,46,70,.96),rgba(7,22,37,.98))!important}
+.product-media{background:#f4efe5!important}
+.product-price{color:#ead39c!important}
+.section-row{background:rgba(13,35,55,.9)!important}
+.login-card{border-color:rgba(199,164,90,.35)!important;box-shadow:0 30px 80px rgba(0,0,0,.35)!important}
+@media(max-width:850px){.layout{grid-template-columns:1fr!important}.sidebar{position:relative;top:auto;height:auto;display:flex;overflow-x:auto;gap:6px;padding:10px!important}.nav-item{white-space:nowrap;width:auto;flex:0 0 auto;margin:0!important}.main{padding:16px!important}.stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:520px){.topbar{padding:0 12px!important}.sync-status{display:none}.products-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.product-media{height:145px!important}.stats{gap:9px!important}.stat{padding:13px!important}}
