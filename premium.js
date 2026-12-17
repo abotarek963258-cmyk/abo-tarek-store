@@ -8,15 +8,27 @@ const wa = m => `https://wa.me/${C.CONTACT.whatsapp}` + (m ? "?text=" + encodeUR
 const icon = n => (C.CATEGORIES.icons || {})[n] || "🏠";
 const LOGO = url(C.URLS.logo);
 let S = { ...C.DEFAULT_SETTINGS, address1: C.STORE.address1, address2: C.STORE.address2 }, D = { products: [], sections: [] };
-const img = (src, alt) => `<img loading="lazy" src="${esc(url(src) || LOGO)}" alt="${esc(alt)}" onerror="this.onerror=null;this.src='${LOGO}';this.classList.add('ph')">`;
+const img = (src, alt) => `<img loading="lazy" crossorigin="anonymous" src="${esc(url(src) || LOGO)}" alt="${esc(alt)}" onerror="if(!this.dataset.r){this.dataset.r=1;this.removeAttribute('crossorigin');this.src=this.src}else{this.onerror=null;this.src='${LOGO}';this.classList.add('ph')}">`;
+// Photos with a non-white background (e.g. shot in a room) fill their frame; studio shots on white blend into it.
+document.addEventListener("load", e => {
+  const i = e.target;
+  if (i.tagName !== "IMG" || i.classList.contains("ph") || !i.closest(".ph-box,.cimg,.tile")) return;
+  try {
+    const c = document.createElement("canvas"); c.width = c.height = 12;
+    const x = c.getContext("2d", { willReadFrequently: true }); x.drawImage(i, 0, 0, 12, 12);
+    const white = [[0, 0], [11, 0], [0, 11], [11, 11], [5, 0], [5, 11]].every(([a, b]) => { const d = x.getImageData(a, b, 1, 1).data; return d[3] < 20 || (d[0] > 232 && d[1] > 232 && d[2] > 232); });
+    if (!white) i.classList.add("cv");
+  } catch (err) {}
+}, true);
 
 function chrome() {
   const nav = [["index.html", "الرئيسية", "home"], ["sections.html", "الأقسام", "catalog"], ["about.html", "من نحن"], ["contact.html", "تواصل معنا"]]
     .map(([h, t, p]) => `<a href="${h}"${p === PAGE ? " aria-current=page" : ""}>${t}</a>`).join("");
   $("#hd").className = "hd";
-  $("#hd").innerHTML = `<div class="wrap"><a class="brand" href="index.html"><img src="${esc(url(S.logoImage) || LOGO)}" alt="" onerror="this.src='${LOGO}'"><span>${esc(S.siteName)}</span></a>
+  $("#hd").innerHTML = `<div class="wrap"><a class="brand" href="index.html" aria-label="${esc(S.siteName)}"><img src="${esc(url(S.logoImage) || LOGO)}" alt="${esc(S.siteName)}" onerror="this.onerror=null;this.src='${LOGO}'"></a>
   <nav class="nav" aria-label="القائمة الرئيسية">${nav}</nav>
   <form class="hs" action="sections.html" role="search"><input name="q" type="search" placeholder="ابحث عن منتج" aria-label="بحث"><button aria-label="بحث">🔍</button></form>
+  <a class="hwa" href="${wa("السلام عليكم، عايز أستفسر")}" target="_blank" rel="noopener">واتساب</a>
   <button class="mb" aria-label="القائمة" aria-expanded="false">☰</button></div>`;
   $(".mb").onclick = e => { const o = $("#hd").classList.toggle("open"); e.currentTarget.setAttribute("aria-expanded", o); };
   const ph = [S.phone1, S.phone2, S.phone3, S.phone4].filter(Boolean);
@@ -30,7 +42,7 @@ function chrome() {
 }
 
 const card = p => `<a class="card" href="product.html?id=${encodeURIComponent(p.id)}"><div class="ph-box">${img(p.image, p.name)}${p.isOffer ? '<span class="tag">عرض</span>' : ""}</div>
-<div class="cb"><small>${esc(p.category)}</small><h3>${esc(p.name)}</h3><span class="btn">شوف التفاصيل</span></div></a>`;
+<div class="cb"><small>${esc(p.category)}</small><h3>${esc(p.name)}</h3><span class="more">شوف التفاصيل</span></div></a>`;
 const skel = n => Array(n).fill('<div class="sk"></div>').join("");
 const head = (t, l) => `<div class="sh"><h2>${t}</h2>${l ? `<a href="${l}">عرض الكل ←</a>` : ""}</div>`;
 
@@ -38,15 +50,19 @@ function home() {
   const P = D.products, Sx = D.sections;
   const feat = P.filter(p => p.showHome), offers = P.filter(p => p.isOffer);
   const list = (feat.length ? feat : P).slice(0, 8);
+  const pics = feat.concat(P).filter((p, i, a) => p.image && a.indexOf(p) === i).slice(0, 3);
+  const collage = pics.length >= 3
+    ? `<div class="col">${pics.map((p, i) => `<a class="tile t${i}" href="product.html?id=${encodeURIComponent(p.id)}" aria-label="${esc(p.name)}">${img(p.image, p.name)}</a>`).join("")}</div>`
+    : `<div class="col one">${img(S.heroImage || C.URLS.hero, S.siteName)}</div>`;
+  const rep = s => P.find(p => p.category === s.name && p.image);
   $("#app").innerHTML = `
   <section class="hero"><div class="wrap"><div><h1>${esc(S.heroTitle)}</h1><p>${esc(S.heroSubtitle)}</p>
-  <div class="cta"><a class="btn btn-gold" href="sections.html">تصفح المنتجات</a><a class="btn btn-line" href="${wa("السلام عليكم، عايز أستفسر")}" target="_blank" rel="noopener">كلمنا على واتساب</a></div>
-  <p class="addr">${esc(S.address1)} — ${esc(S.address2)}، ${esc(C.STORE.city)}</p></div>
-  <div class="arch">${img(S.heroImage || C.URLS.hero, S.siteName)}</div></div></section>
-  ${Sx.length ? `<section class="sec"><div class="wrap">${head("الأقسام")}<div class="cats">${Sx.map(s => `<a class="cat" href="sections.html?category=${encodeURIComponent(s.name)}"><b>${icon(s.name)}</b><span>${esc(s.name)}</span><small>${P.filter(p => p.category === s.name).length} منتج</small></a>`).join("")}</div></div></section>` : ""}
+  <div class="cta"><a class="btn btn-gold" href="sections.html">تصفح المنتجات</a><a class="btn btn-line" href="${wa("السلام عليكم، عايز أستفسر")}" target="_blank" rel="noopener">كلمنا على واتساب</a></div></div>${collage}</div></section>
+  <div class="strip"><div class="wrap"><span>توصيل لكل ${esc(C.STORE.city)}</span><span>فرعين: ${esc(S.address1)} و${esc(S.address2)}</span><span>اطلب عبر واتساب</span></div></div>
+  ${Sx.length ? `<section class="sec"><div class="wrap">${head("الأقسام")}<div class="cats">${Sx.map(s => `<a class="cat" href="sections.html?category=${encodeURIComponent(s.name)}"><div class="cimg">${rep(s) ? img(rep(s).image, s.name) : `<b>${icon(s.name)}</b>`}</div><span>${esc(s.name)}</span><small>${P.filter(p => p.category === s.name).length} منتج</small></a>`).join("")}</div></div></section>` : ""}
   ${offers.length ? `<section class="sec alt"><div class="wrap">${head("العروض")}<div class="grid">${offers.slice(0, 4).map(card).join("")}</div></div></section>` : ""}
   <section class="sec"><div class="wrap">${head(feat.length ? "مختارات من المحل" : "منتجاتنا", "sections.html")}<div class="grid">${list.length ? list.map(card).join("") : '<p class="msg">المنتجات هتظهر هنا قريب.</p>'}</div></div></section>
-  <section class="visit"><div class="wrap"><div><h2>زورنا في المحل</h2><p>${esc(S.address1)} — ${esc(S.address2)}، ${esc(C.STORE.city)}. تعالى شوف المنتجات بنفسك أو كلمنا قبل ما تيجي.</p>
+  <section class="visit"><div class="wrap"><div class="vt"><h2>زورنا في المحل</h2><p>${esc(S.address1)} — ${esc(S.address2)}، ${esc(C.STORE.city)}. تعالى شوف المنتجات بنفسك أو كلمنا قبل ما تيجي.</p>
   <div class="ph-list">${[S.phone1, S.phone2, S.phone3, S.phone4].filter(Boolean).map(p => `<a href="tel:${esc(p)}">${esc(p)}</a>`).join("")}</div>
   <a class="btn btn-wa" href="${wa("السلام عليكم")}" target="_blank" rel="noopener">اطلب عبر واتساب</a></div>${img(C.URLS.storefront, "واجهة المحل")}</div></section>`;
 }
